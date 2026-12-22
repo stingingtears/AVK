@@ -1,0 +1,39 @@
+Brand: 11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz
+
+Deterministic cache parameters (CPUID leaf 4):
+level type  size        line ways sets  partitions
+L1    data       48 KB   64   12     64     1
+L1    inst       32 KB   64    8     64     1
+L2    uni      1280 KB   64   20   1024     1
+L3    uni     12288 KB   64    8  24576     1
+
+Max base frequency (CPUID 0x16): 0 MHz (base), 0 MHz (max turbo)
+AVX2: yes
+AVX-512F: yes
+FMA: yes
+SSE2: yes
+
+=== Python ===
+platform.machine(): AMD64
+platform.processor(): Intel64 Family 6 Model 141 Stepping 1, GenuineIntel
+platform.system() / release(): Windows 10
+os.cpu_count(): 12
+Python: 3.11.0
+
+--- Win32_Processor / Win32_CacheMemory (CIM) ---
+Name                      : 11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz
+NumberOfCores             : 6
+NumberOfLogicalProcessors : 12
+MaxClockSpeed             : 2688
+L2CacheSize               : 7680
+L3CacheSize               : 12288
+
+
+
+
+Level Associativity MaxCacheSize InstalledSize
+----- ------------- ------------ -------------
+    3             9          288           288
+    3             7          192           192
+    4             1         7680          7680
+    5             7        12288         12288
