@@ -8,6 +8,7 @@
 | [01-python-godbolt](01-python-godbolt/) | Python, C и Godbolt: умножение матриц, порядки циклов, Штрассен | Python, C |
 | [02-bits](02-bits/) | биты без ветвлений, ассемблер x86-64 и RISC-V | C |
 | [03-assembly](03-assembly/) | чтение ассемблера x86-64 и RISC-V | C |
+| [04-floating-point](04-floating-point/) | плавающая точка, точность, субнормальные, FMA | C |
 
 ## Устройство
 
@@ -36,6 +37,12 @@
 ├── src/                mul_ijk/mul_ikj, Штрассен, max2/max3/sum/f
 ├── asm/                листинги x86-64 и RISC-V, скрипт запроса
 └── REPORT.md           разбор внутренних циклов, рекурсии и кадров
+
+04-floating-point/
+├── src/                print_float, суммы, субнормальные, FMA, fp_examples
+├── asm/                листинги x86-64, x87 и RISC-V
+├── results/            вывод программ и замеры субнормальных
+└── REPORT.md           отчёт по пунктам 1–5
 ```
 
 Сборки и кэш Python в репозиторий не входят (`.gitignore`).
