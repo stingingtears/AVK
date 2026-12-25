@@ -1,0 +1,5 @@
+build,compiler,flags,seconds_median,ratio_to_gcc,ratio_to_clang
+gcc-normal,gcc,-O2 -g,0.024047,1.00,0.91
+clang-normal,clang,-O2 -g,0.026498,1.10,1.00
+clang-asan,clang,-O2 -g -fsanitize=address,0.068483,2.85,2.58
+clang-ubsan,clang,-O2 -g -fsanitize=undefined,0.026503,1.10,1.00

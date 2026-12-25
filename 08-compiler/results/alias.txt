@@ -1,0 +1,46 @@
+=== gcc -O2 -fopt-info-vec-all (ключевые строки)
+src/alias.c:5:26: missed: couldn't vectorize loop
+src/alias.c:10:26: optimized: loop vectorized using 16 byte vectors and unroll factor 4
+src/alias.c:15:26: missed: couldn't vectorize loop
+src/alias.c:20:26: missed: couldn't vectorize loop
+
+=== gcc -O2 -fno-strict-aliasing -fopt-info-vec-all (ключевые строки)
+src/alias.c:5:26: missed: couldn't vectorize loop
+src/alias.c:10:26: optimized: loop vectorized using 16 byte vectors and unroll factor 4
+src/alias.c:15:26: missed: couldn't vectorize loop
+src/alias.c:20:26: missed: couldn't vectorize loop
+
+=== gcc -O3 -fopt-info-vec-all (ключевые строки)
+src/alias.c:5:26: optimized: loop vectorized using 16 byte vectors and unroll factor 4
+src/alias.c:5:26: optimized:  loop versioned for vectorization because of possible aliasing
+src/alias.c:5:26: optimized: epilogue loop vectorized using 8 byte vectors and unroll factor 2
+src/alias.c:10:26: optimized: loop vectorized using 16 byte vectors and unroll factor 4
+src/alias.c:10:26: optimized: epilogue loop vectorized using 8 byte vectors and unroll factor 2
+src/alias.c:15:26: optimized: loop vectorized using 16 byte vectors and unroll factor 4
+src/alias.c:15:26: optimized:  loop versioned for vectorization because of possible aliasing
+src/alias.c:15:26: optimized: epilogue loop vectorized using 8 byte vectors and unroll factor 2
+src/alias.c:20:26: optimized: loop vectorized using 16 byte vectors and unroll factor 4
+src/alias.c:20:26: optimized: epilogue loop vectorized using 8 byte vectors and unroll factor 2
+
+=== gcc -O3 -fno-strict-aliasing -fopt-info-vec-all (ключевые строки)
+src/alias.c:5:26: optimized: loop vectorized using 16 byte vectors and unroll factor 4
+src/alias.c:5:26: optimized:  loop versioned for vectorization because of possible aliasing
+src/alias.c:5:26: optimized: epilogue loop vectorized using 8 byte vectors and unroll factor 2
+src/alias.c:10:26: optimized: loop vectorized using 16 byte vectors and unroll factor 4
+src/alias.c:10:26: optimized: epilogue loop vectorized using 8 byte vectors and unroll factor 2
+src/alias.c:15:26: optimized: loop vectorized using 16 byte vectors and unroll factor 4
+src/alias.c:15:26: optimized:  loop versioned for vectorization because of possible aliasing
+src/alias.c:15:26: optimized: epilogue loop vectorized using 8 byte vectors and unroll factor 2
+src/alias.c:20:26: optimized: loop vectorized using 16 byte vectors and unroll factor 4
+src/alias.c:20:26: optimized: epilogue loop vectorized using 8 byte vectors and unroll factor 2
+
+=== Перекрытие буферов (gcc -O2 -DOVERLAP_MAIN)
+add=1212
+copy:     1 2 4 8 16 32 64 128 256 512 1024 2048
+restrict: 1 2 4 6 8 10 12 14 16 18 36 72
+
+=== Перекрытие буферов (gcc -O3 -DOVERLAP_MAIN)
+add=1212
+copy:     1 2 4 8 16 32 64 128 256 512 1024 2048
+restrict: 1 2 4 6 8 10 12 14 16 32 20 22
+

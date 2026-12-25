@@ -1,0 +1,27 @@
+clang: clang version 23.1.8 (https://github.com/llvm/llvm-project.git 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+gcc: gcc.EXE (GCC) 16.2.0
+valgrind: не найден в PATH (хост Windows)
+
+MSan (clang -O1 -g -fsanitize=memory tools/uninit.c):
+  код сборки 1: clang-23: error: unsupported option '-fsanitize=memory' for target 'x86_64-w64-windows-gnu'
+LSan/leak (clang -O1 -g -fsanitize=address tools/leak.c):
+  обычный запуск: код 0, вывод: пусто
+  ASAN_OPTIONS=detect_leaks=1: код 1
+  ==8124==AddressSanitizer: detect_leaks is not supported on this platform.
+TSan (clang++ -O1 -g -fsanitize=thread -pthread tools/race.cpp):
+  ошибка: clang-23: error: unsupported option '-fsanitize=thread' for target 'x86_64-w64-windows-gnu'
+
+=== Обычные сборки примеров MSan/LSan/TSan ===
+uninit (gcc -O0): код 0, вывод: uninitialized
+leak (gcc -O1): код 0, вывод: пусто
+race (g++ -O2 -pthread): код 0, вывод: stop=1
+
+=== Обычные сборки ASan-примеров (без -fsanitize, для Valgrind)
+heap (gcc -O0 -g): код 3221226356, вывод: пусто
+stack (gcc -O1 -g): код 0, вывод: 32758
+global (gcc -O1 -g): код 0, вывод: 0
+uaf (gcc -O0 -g): код 0, вывод: -1481809312
+uar (gcc -O0 -g): код 0xC0000005, вывод: пусто
+
+=== Valgrind ===
+На Windows-хосте valgrind отсутствует; команды для Linux — в REPORT.md.

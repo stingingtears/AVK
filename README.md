@@ -12,6 +12,7 @@
 | [05-profiling](05-profiling/) | профилирование и оптимизация `heat` | C |
 | [06-pipeline-ilp](06-pipeline-ilp/) | конвейер, латентность и ILP | C |
 | [07-branches](07-branches/) | ветвления, branchless и раскладка кода | C |
+| [08-compiler](08-compiler/) | компилятор, UB, санитайзеры и inline asm | C, C++ |
 
 ## Устройство
 
@@ -66,6 +67,13 @@
 ├── scripts/            замеры, PGO, ассемблер и три SVG-графика
 ├── results/            CSV, SVG и asm.txt
 └── REPORT.md           отчёт по частям A–F
+
+08-compiler/
+├── src/                optbench, UB, ASan, MSan/LSan/TSan, контракты, asm
+├── scripts/            прогон замеров и график optbench
+├── results/            CSV, TXT, SVG и ключевые строки санитайзеров
+├── Makefile            make run
+└── REPORT.md           отчёт по пунктам 1–8 и ответы на вопросы
 ```
 
 Сборки и кэш Python в репозиторий не входят (`.gitignore`).
@@ -75,5 +83,7 @@
 Замеры из заданий 1 и 2 сделаны на Intel Core i5-11400H (6 ядер / 12 потоков,
 2.70 ГГц), Windows 11. Локально использовались Python 3 и MinGW-w64 GCC 16.2.0
 из w64devkit; листинги для RISC-V и сравнения компиляторов снимались на
-Godbolt (GCC 16.2.0 и Clang 22.1.0). Команды сборки и запуска — в README
+Godbolt (GCC 16.2.0 и Clang 22.1.0). В задании 8 санитайзеры собирались
+LLVM-MinGW Clang 23.1.8 (в w64devkit GCC нет их runtime), Valgrind, MSan и
+TSan на Windows-хосте недоступны. Команды сборки и запуска — в README
 соответствующих заданий.

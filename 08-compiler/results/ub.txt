@@ -1,0 +1,37 @@
+=== case1: x + 1 > x, x = INT_MAX
+gcc -O0: 1
+gcc -O2: 1
+UBSan -O1: line 5:14: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'
+UBSan -O2: line 5:14: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'
+=== case2: x << 8, x = -1
+gcc -O0: -256
+gcc -O2: -256
+UBSan -O1: line 4:14: left shift of negative value -1
+UBSan -O2: line 4:14: left shift of negative value -1
+=== case3: x << 64, x = 1
+gcc -O0: 0
+gcc -O2: 0
+UBSan -O1: line 5:14: shift exponent 64 is too large for 64-bit type 'size_t' (aka 'unsigned long long')
+UBSan -O2: line 5:14: shift exponent 64 is too large for 64-bit type 'size_t' (aka 'unsigned long long')
+=== case4: разыменование NULL до проверки
+gcc -O0: crash 0xC0000005
+gcc -O2: crash 0xC0000005
+UBSan -O1: line 4:13: load of null pointer of type 'int'
+UBSan -O2: line 4:13: load of null pointer of type 'int'
+=== case5: elements[i], i <= 10 при elements[10]
+gcc -O0: 0
+gcc -O2: 1
+UBSan -O1: line 7:13: index 10 out of bounds for type 'int[10]'
+UBSan -O2: line 7:13: index 10 out of bounds for type 'int[10]'
+=== case6: чтение int через short *
+gcc -O0: 10 10
+gcc -O2: 5 10
+UBSan -O1: not caught (rc=0)
+UBSan -O2: not caught (rc=0)
+=== case7: чтение неинициализированной локальной
+gcc -O0: 0
+gcc -O2: 0
+UBSan -O1: not caught (rc=0)
+UBSan -O2: not caught (rc=0)
+case2 как C++20 (O0): -256 (код 0)
+case2 как C++20 (O2): -256 (код 0)

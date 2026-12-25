@@ -1,0 +1,6 @@
+build,flags,text_bytes,vec_kind,vec_lines,ns_per_el,checksum
+O0,-O0,73328,none,0,2.8275,3988275
+O1,-O1,73252,none,0,0.8305,3988275
+O2,-O2,73296,none,0,0.8956,3988275
+O3,-O3,73504,xmm,8,0.7909,3988275
+native,-O3 -march=native,73672,ymm,6,0.6578,3988275

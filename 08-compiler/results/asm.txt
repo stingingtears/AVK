@@ -1,0 +1,402 @@
+=== UB case1: f (gcc -O0 и -O2)
+
+f:
+    push %rbp
+    mov %rsp,%rbp
+    mov %ecx,0x10(%rbp)
+    mov $0x1,%eax
+    pop %rbp
+    ret
+
+f:
+    mov $0x1,%eax
+    ret
+
+=== UB case2: g (gcc -O0 и -O2)
+
+g:
+    push %rbp
+    mov %rsp,%rbp
+    mov %ecx,0x10(%rbp)
+    mov 0x10(%rbp),%eax
+    shl $0x8,%eax
+    pop %rbp
+    ret
+
+g:
+    mov %ecx,%eax
+    shl $0x8,%eax
+    ret
+
+=== UB case3: h (gcc -O0 и -O2)
+
+h:
+    push %rbp
+    mov %rsp,%rbp
+    mov %rcx,0x10(%rbp)
+    mov $0x0,%eax
+    pop %rbp
+    ret
+
+h:
+    xor %eax,%eax
+    ret
+
+=== UB case4: deref_then_check (gcc -O0 и -O2)
+
+deref_then_check:
+    push %rbp
+    mov %rsp,%rbp
+    sub $0x10,%rsp
+    mov %rcx,0x10(%rbp)
+    mov 0x10(%rbp),%rax
+    mov (%rax),%eax
+    mov %eax,-0x4(%rbp)
+    cmpq $0x0,0x10(%rbp)
+    jne 23 <deref_then_check+0x23>
+    mov $0xffffffff,%eax
+    jmp 26 <deref_then_check+0x26>
+    mov -0x4(%rbp),%eax
+    add $0x10,%rsp
+    pop %rbp
+
+deref_then_check:
+    mov (%rcx),%eax
+    ret
+
+=== UB case5: contains (gcc -O0 и -O2)
+
+contains:
+    push %rbp
+    mov %rsp,%rbp
+    sub $0x10,%rsp
+    mov %ecx,0x10(%rbp)
+    movl $0x0,-0x4(%rbp)
+    jmp 3b <contains+0x3b>
+    mov -0x4(%rbp),%eax
+    cltq
+    lea 0x0(,%rax,4),%rdx
+    lea 0x0(%rip),%rax # 28 <contains+0x28>
+    mov (%rdx,%rax,1),%eax
+    cmp %eax,0x10(%rbp)
+    jne 37 <contains+0x37>
+    mov $0x1,%eax
+
+contains:
+    mov $0x1,%eax
+    ret
+
+=== UB case6: foo (gcc -O0 и -O2)
+
+foo:
+    push %rbp
+    mov %rsp,%rbp
+    mov %rcx,0x10(%rbp)
+    mov %rdx,0x18(%rbp)
+    mov 0x10(%rbp),%rax
+    movl $0x5,(%rax)
+    mov 0x18(%rbp),%rax
+    movw $0xa,(%rax)
+    mov 0x10(%rbp),%rax
+    mov (%rax),%eax
+    pop %rbp
+    ret
+
+foo:
+    mov $0xa,%eax
+    movl $0x5,(%rcx)
+    mov %ax,(%rdx)
+    mov $0x5,%eax
+    ret
+
+=== UB case7: uninit_value (gcc -O0 и -O2)
+
+uninit_value:
+    push %rbp
+    mov %rsp,%rbp
+    sub $0x10,%rsp
+    mov -0x4(%rbp),%eax
+    add $0x10,%rsp
+    pop %rbp
+    ret
+
+uninit_value:
+    xor %eax,%eax
+    ret
+
+=== alias.c: add3 (без restrict, gcc -O3)
+
+add3:
+    test %r9,%r9
+    je c2 <add3+0xc2>
+    cmp $0x1,%r9
+    je c8 <add3+0xc8>
+    lea -0x4(%rcx),%rax
+    mov %rax,%r10
+    sub %rdx,%r10
+    cmp $0x8,%r10
+    jbe c8 <add3+0xc8>
+    sub %r8,%rax
+    cmp $0x8,%rax
+    jbe c8 <add3+0xc8>
+    lea -0x1(%r9),%rax
+    cmp $0x2,%rax
+    jbe f6 <add3+0xf6>
+    mov %r9,%r10
+    xor %eax,%eax
+    shr $0x2,%r10
+    mov %r10,%r11
+    shl $0x4,%r11
+    movdqu (%rdx,%rax,1),%xmm0
+    movdqu (%r8,%rax,1),%xmm2
+    paddd %xmm2,%xmm0
+    movups %xmm0,(%rcx,%rax,1)
+    add $0x10,%rax
+    cmp %r11,%rax
+    jne 60 <add3+0x60>
+    lea 0x0(,%r10,4),%rax
+    cmp %rax,%r9
+    je c2 <add3+0xc2>
+    sub %rax,%r9
+    cmp $0x1,%r9
+    je b6 <add3+0xb6>
+    movq (%rdx,%rax,4),%xmm0
+    movq (%r8,%rax,4),%xmm1
+    mov %r9,%r10
+    and $0xfffffffffffffffe,%r10
+    and $0x1,%r9d
+    paddd %xmm1,%xmm0
+    movq %xmm0,(%rcx,%rax,4)
+    je c2 <add3+0xc2>
+    add %r10,%rax
+
+=== alias.c: add3_restrict (gcc -O2)
+
+add3_restrict:
+    mov %rcx,%r10
+    test %r9,%r9
+    je be <add3_restrict+0x7e>
+    lea -0x1(%r9),%rax
+    cmp $0x2,%rax
+    jbe bf <add3_restrict+0x7f>
+    mov %r9,%rcx
+    xor %eax,%eax
+    shr $0x2,%rcx
+    mov %rcx,%r11
+    shl $0x4,%r11
+    movdqu (%rdx,%rax,1),%xmm0
+    movdqu (%r8,%rax,1),%xmm1
+    paddd %xmm1,%xmm0
+    movups %xmm0,(%r10,%rax,1)
+    add $0x10,%rax
+    cmp %r11,%rax
+    jne 80 <add3_restrict+0x40>
+    lea 0x0(,%rcx,4),%rax
+    cmp %rax,%r9
+    je be <add3_restrict+0x7e>
+    mov (%rdx,%rax,4),%ecx
+    add (%r8,%rax,4),%ecx
+    mov %ecx,(%r10,%rax,4)
+
+=== alias.c: copy2 (без restrict, gcc -O3)
+
+copy2:
+    test %r8,%r8
+    je 234 <copy2+0xa4>
+    cmp $0x1,%r8
+    je 238 <copy2+0xa8>
+    lea -0x4(%rcx),%rax
+    sub %rdx,%rax
+    cmp $0x8,%rax
+    jbe 238 <copy2+0xa8>
+    lea -0x1(%r8),%rax
+    cmp $0x2,%rax
+    jbe 256 <copy2+0xc6>
+    mov %r8,%r10
+    xor %eax,%eax
+    shr $0x2,%r10
+    mov %r10,%r9
+    shl $0x4,%r9
+    movdqu (%rdx,%rax,1),%xmm0
+    pslld $0x1,%xmm0
+    movups %xmm0,(%rcx,%rax,1)
+    add $0x10,%rax
+    cmp %r9,%rax
+    jne 1e0 <copy2+0x50>
+    lea 0x0(,%r10,4),%rax
+    cmp %rax,%r8
+    je 234 <copy2+0xa4>
+    sub %rax,%r8
+    cmp $0x1,%r8
+    je 22c <copy2+0x9c>
+    movq (%rdx,%rax,4),%xmm0
+    mov %r8,%r9
+    and $0xfffffffffffffffe,%r9
+    and $0x1,%r8d
+    pslld $0x1,%xmm0
+    movq %xmm0,(%rcx,%rax,4)
+    je 234 <copy2+0xa4>
+    add %r9,%rax
+    mov (%rdx,%rax,4),%edx
+    add %edx,%edx
+    mov %edx,(%rcx,%rax,4)
+    ret
+    xor %eax,%eax
+    mov (%rdx,%rax,4),%r11d
+
+=== alias.c: copy2_restrict (gcc -O3)
+
+copy2_restrict:
+    test %r8,%r8
+    je 2d4 <copy2_restrict+0x74>
+    lea -0x1(%r8),%rax
+    cmp $0x2,%rax
+    jbe 2d5 <copy2_restrict+0x75>
+    mov %r8,%r10
+    xor %eax,%eax
+    shr $0x2,%r10
+    mov %r10,%r9
+    shl $0x4,%r9
+    movdqu (%rdx,%rax,1),%xmm0
+    pslld $0x1,%xmm0
+    movups %xmm0,(%rcx,%rax,1)
+    add $0x10,%rax
+    cmp %rax,%r9
+    jne 280 <copy2_restrict+0x20>
+    lea 0x0(,%r10,4),%rax
+    cmp %rax,%r8
+    je 2d4 <copy2_restrict+0x74>
+    sub %rax,%r8
+    cmp $0x1,%r8
+    je 2cc <copy2_restrict+0x6c>
+    movq (%rdx,%rax,4),%xmm0
+    mov %r8,%r9
+
+=== half.cpp: half_assume и half_plain (g++ -std=c++23 -O2)
+
+_Z11half_assumei:
+    mov %ecx,%eax
+    sar $1,%eax
+    ret
+
+_Z10half_plaini:
+    mov %ecx,%eax
+    shr $0x1f,%eax
+    add %ecx,%eax
+    sar $1,%eax
+    ret
+
+=== align.c: load_aligned (gcc -O2)
+
+load_aligned:
+    mov (%rcx),%eax
+    add 0x1c(%rcx),%eax
+    ret
+
+=== unreachable.c: classify_ub и classify_safe (gcc -O2)
+
+classify_ub:
+    lea 0x5(%rcx,%rcx,4),%eax
+    add %eax,%eax
+    ret
+
+classify_safe:
+    mov $0xffffffff,%edx
+    lea 0x5(%rcx,%rcx,4),%eax
+    add %eax,%eax
+    cmp $0x3,%ecx
+    cmovae %edx,%eax
+    ret
+
+=== asm/add.c (gcc -O2)
+
+add_normal:
+    lea (%rcx,%rdx,1),%rax
+    ret
+
+add_asm:
+    mov %rcx,%rax
+    add %rdx,%rax
+    ret
+
+=== vol.c: delta_plain (gcc -O2)
+
+delta_plain:
+    rdtsc
+    mov %eax,%r8d
+    mov %edx,%ecx
+    rdtsc
+    shl $0x20,%rdx
+    mov %eax,%eax
+    shl $0x20,%rcx
+    or %rax,%rdx
+    or %r8,%rcx
+    mov %rdx,%rax
+    sub %rcx,%rax
+    ret
+
+=== vol.c: delta_volatile (gcc -O2)
+
+delta_volatile:
+    rdtsc
+    mov %edx,%ecx
+    mov %eax,%r8d
+    rdtsc
+    shl $0x20,%rdx
+    mov %eax,%eax
+    shl $0x20,%rcx
+    or %rax,%rdx
+    or %r8,%rcx
+    mov %rdx,%rax
+    sub %rcx,%rax
+    ret
+
+=== vol.c: delta_memory (gcc -O2)
+
+delta_memory:
+    rdtsc
+    mov %edx,%ecx
+    mov %eax,%r8d
+    rdtsc
+    shl $0x20,%rdx
+    mov %eax,%eax
+    shl $0x20,%rcx
+    or %rax,%rdx
+    or %r8,%rcx
+    mov %rdx,%rax
+    sub %rcx,%rax
+    ret
+
+=== vol.c: delta_plain (clang -O2)
+
+delta_plain:
+    xor %eax,%eax
+    ret
+
+=== vol.c: delta_volatile (clang -O2)
+
+delta_volatile:
+    rdtsc
+    mov %edx,%ecx
+    mov %eax,%r8d
+    rdtsc
+    mov %eax,%eax
+    sub %r8,%rax
+    sub %ecx,%edx
+    shl $0x20,%rdx
+    add %rdx,%rax
+    ret
+
+=== vol.c: delta_memory (clang -O2)
+
+delta_memory:
+    rdtsc
+    mov %edx,%ecx
+    mov %eax,%r8d
+    rdtsc
+    mov %eax,%eax
+    sub %r8,%rax
+    sub %ecx,%edx
+    shl $0x20,%rdx
+    add %rdx,%rax
+    ret

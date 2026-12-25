@@ -1,0 +1,32 @@
+=== half.cpp (g++ -std=c++23 -O2)
+запуск: assume=-1 plain=0
+_Z11half_assumei:
+    mov %ecx,%eax
+    sar $1,%eax
+    ret
+_Z10half_plaini:
+    mov %ecx,%eax
+    shr $0x1f,%eax
+    add %ecx,%eax
+    sar $1,%eax
+    ret
+
+=== align.c (gcc -O2)
+обычный запуск (x86 не падает на невыровненном доступе): 1852334684 (код 0)
+UBSan (clang -O2 -fsanitize=undefined): src/contracts/align.c:5:34: runtime error: assumption of 32 byte alignment for pointer of type 'const int *' failed | 0x007c124ff8e1: note: address is 1 aligned, misalignment offset is 1 bytes
+код 1
+
+=== unreachable.c (gcc -O2)
+запуск: ub=60 safe=-1
+classify_ub:
+    lea 0x5(%rcx,%rcx,4),%eax
+    add %eax,%eax
+    ret
+classify_safe:
+    mov $0xffffffff,%edx
+    lea 0x5(%rcx,%rcx,4),%eax
+    add %eax,%eax
+    cmp $0x3,%ecx
+    cmovae %edx,%eax
+    ret
+UBSan (clang -O2): src/contracts/unreachable.c:8:14: runtime error: execution reached an unreachable program point (код 1)

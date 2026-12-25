@@ -1,0 +1,95 @@
+=== add.c (gcc -O2): asm add vs normal add
+код 0
+2 + 3 = 5 / 5
+7 + -9 = -2 / -2
+-5 + -8 = -13 / -13
+1234567890123 + -987654321098 = 246913569025 / 246913569025
+1311768467463790320 + 1229782938247303441 = 2541551405711093761 / 2541551405711093761
+add_normal:
+    lea (%rcx,%rdx,1),%rax
+    ret
+add_asm:
+    mov %rcx,%rax
+    add %rdx,%rax
+    ret
+
+=== rdtsc.c (gcc -O2)
+tsc_hz=2.688 GHz
+asm=11343626841178 intrin=11343626841212 diff=34
+empty_ticks_per_iter=0.563 empty_ns_per_iter=0.209
+dep_ticks_per_iter=5.660 dep_ns_per_iter=2.106
+sink=129356269961787
+
+=== vol.c: GCC и Clang, -O2
+--- gcc, запуск:
+plain=34 volatile=34 memory=32
+plain=34 volatile=34 memory=34
+plain=36 volatile=32 memory=34
+[gcc] delta_plain:
+    rdtsc
+    mov %eax,%r8d
+    mov %edx,%ecx
+    rdtsc
+    shl $0x20,%rdx
+    mov %eax,%eax
+    shl $0x20,%rcx
+    or %rax,%rdx
+    or %r8,%rcx
+    mov %rdx,%rax
+    sub %rcx,%rax
+    ret
+[gcc] delta_volatile:
+    rdtsc
+    mov %edx,%ecx
+    mov %eax,%r8d
+    rdtsc
+    shl $0x20,%rdx
+    mov %eax,%eax
+    shl $0x20,%rcx
+    or %rax,%rdx
+    or %r8,%rcx
+    mov %rdx,%rax
+    sub %rcx,%rax
+    ret
+[gcc] delta_memory:
+    rdtsc
+    mov %edx,%ecx
+    mov %eax,%r8d
+    rdtsc
+    shl $0x20,%rdx
+    mov %eax,%eax
+    shl $0x20,%rcx
+    or %rax,%rdx
+    or %r8,%rcx
+    mov %rdx,%rax
+    sub %rcx,%rax
+    ret
+--- clang, запуск:
+plain=0 volatile=30 memory=34
+plain=0 volatile=34 memory=32
+plain=0 volatile=30 memory=34
+[clang] delta_plain:
+    xor %eax,%eax
+    ret
+[clang] delta_volatile:
+    rdtsc
+    mov %edx,%ecx
+    mov %eax,%r8d
+    rdtsc
+    mov %eax,%eax
+    sub %r8,%rax
+    sub %ecx,%edx
+    shl $0x20,%rdx
+    add %rdx,%rax
+    ret
+[clang] delta_memory:
+    rdtsc
+    mov %edx,%ecx
+    mov %eax,%r8d
+    rdtsc
+    mov %eax,%eax
+    sub %r8,%rax
+    sub %ecx,%edx
+    shl $0x20,%rdx
+    add %rdx,%rax
+    ret

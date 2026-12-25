@@ -1,0 +1,50 @@
+=== ASan (clang, ключевые строки)
+--- heap (-O0, asan/heap.c)
+код 1
+==10072==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x124c01da0048 at pc 0x7ff77d2513b1 bp 0x00f47e8ff890 sp 0x00f47e8ff8d8
+WRITE of size 1 at 0x124c01da0048 thread T0
+#0 0x7ff77d2513b0 in main src/asan/heap.c:7:11
+0x124c01da0048 is located 8 bytes after 16-byte region [0x124c01da0030,0x124c01da0040)
+SUMMARY: AddressSanitizer: heap-buffer-overflow src/asan/heap.c:7:11 in main
+--- stack (-O1, asan/stack.c)
+код 1
+==1940==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x00d8c2bef634 at pc 0x7ff7e6a31520 bp 0x00d8c2bef400 sp 0x00d8c2bef448
+READ of size 4 at 0x00d8c2bef634 thread T0
+#0 0x7ff7e6a3151f in main src/asan/stack.c:7:13
+Address 0x00d8c2bef634 is located in stack of thread T0 at offset 436 in frame
+#0 0x7ff7e6a3133f in main src/asan/stack.c:3
+SUMMARY: AddressSanitizer: stack-buffer-overflow src/asan/stack.c:7:13 in main
+--- global (-O1, asan/global.c)
+код 1
+==12324==ERROR: AddressSanitizer: global-buffer-overflow on address 0x7ff6eb5e7374 at pc 0x7ff6eb5e13a0 bp 0x0048722ffb00 sp 0x0048722ffb48
+READ of size 4 at 0x7ff6eb5e7374 thread T0
+#0 0x7ff6eb5e139f in main src/asan/global.c:8:20
+0x7ff6eb5e7374 is located 4 bytes after global variable 'a' defined in 'src/asan/global.c' (0x7ff6eb5e71e0) of size 400
+SUMMARY: AddressSanitizer: global-buffer-overflow src/asan/global.c:8:20 in main
+--- uaf (-O1, asan/uaf.c)
+код 1
+==4608==ERROR: AddressSanitizer: heap-use-after-free on address 0x1284b2ca0030 at pc 0x7ff6dde913cb bp 0x00daefcffba0 sp 0x00daefcffbe8
+READ of size 4 at 0x1284b2ca0030 thread T0
+#0 0x7ff6dde913ca in main src/asan/uaf.c:9:20
+0x1284b2ca0030 is located 0 bytes inside of 4-byte region [0x1284b2ca0030,0x1284b2ca0034)
+SUMMARY: AddressSanitizer: heap-use-after-free src/asan/uaf.c:9:20 in main
+--- uar (-O0, asan/uar.c)
+код 1
+==18740==ERROR: AddressSanitizer: stack-use-after-return on address 0x016281110020 at pc 0x7ff63d6414a5 bp 0x0018298ff770 sp 0x0018298ff7b8
+READ of size 4 at 0x016281110020 thread T0
+#0 0x7ff63d6414a4 in main src/asan/uar.c:10:20
+Address 0x016281110020 is located in stack of thread T0 at offset 32 in frame
+#0 0x7ff63d64133f in bad src/asan/uar.c:3
+SUMMARY: AddressSanitizer: stack-use-after-return src/asan/uar.c:10:20 in main
+--- heap -O1 (проверка, что ASan может промолчать)
+код 0
+нет отчёта: запись p[24] и выделение удалены оптимизатором
+=== Библиотека lib.c (ошибка p[n] при n+1 элементах)
+обычная программа + обычная библиотека: 3 (код 0)
+ASan-программа + обычная библиотека: код 0; отчёта нет
+ASan-программа + ASan-библиотека: код 1
+==4260==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x1223394a0040 at pc 0x7fff0bf11407 bp 0x00d2c02ff5a0 sp 0x00d2c02ff5e8
+WRITE of size 4 at 0x1223394a0040 thread T0
+#0 0x7fff0bf11406 in make_list src/lib/lib.c:7:14
+0x1223394a0040 is located 0 bytes after 16-byte region [0x1223394a0030,0x1223394a0040)
+SUMMARY: AddressSanitizer: heap-buffer-overflow src/lib/lib.c:7:14 in make_list
