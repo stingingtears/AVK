@@ -1,0 +1,9 @@
+impl,build,order,P,ns_per_el,checksum
+if,branchy,random,50,1.2337,76896000
+if,branchy,sorted,50,0.6047,76896000
+ternary,normal,random,50,0.8344,76896000
+ternary,normal,sorted,50,0.8410,76896000
+arith,normal,random,50,0.8367,76896000
+arith,normal,sorted,50,0.8311,76896000
+all,normal,random,50,0.6460,287988000
+all,normal,sorted,50,0.6367,287988000

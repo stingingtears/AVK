@@ -11,6 +11,7 @@
 | [04-floating-point](04-floating-point/) | плавающая точка, точность, субнормальные, FMA | C |
 | [05-profiling](05-profiling/) | профилирование и оптимизация `heat` | C |
 | [06-pipeline-ilp](06-pipeline-ilp/) | конвейер, латентность и ILP | C |
+| [07-branches](07-branches/) | ветвления, branchless и раскладка кода | C |
 
 ## Устройство
 
@@ -59,6 +60,12 @@
 ├── scripts/            run.py
 ├── results/            asm_bench.csv и ilp.csv
 └── REPORT.md           отчёт по частям A и B
+
+07-branches/
+├── src/                part_a.c … part_e.c
+├── scripts/            замеры, PGO, ассемблер и три SVG-графика
+├── results/            CSV, SVG и asm.txt
+└── REPORT.md           отчёт по частям A–F
 ```
 
 Сборки и кэш Python в репозиторий не входят (`.gitignore`).

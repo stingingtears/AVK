@@ -1,0 +1,9 @@
+group,variant,ns_per_el,ns_partition,checksum
+ascii,compare,1.0655,0.0000,730098
+ascii,table,0.5382,0.0000,730098
+partition,one_loop,1.1467,0.0000,-255760
+partition,split,2.1573,1.4691,-255760
+flags,inc_if,0.6520,0.0000,499922
+flags,inc_arith,0.6604,0.0000,499922
+flags,zero_if,6.2287,0.0000,235933
+flags,zero_arith,0.9164,0.0000,235933

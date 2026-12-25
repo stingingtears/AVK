@@ -1,0 +1,10 @@
+kind,seq,ns_per_call,checksum
+direct,constant,1.2577,3830892046720
+switch,constant,3.9174,9574811319520
+pointer,constant,2.6092,9574811319520
+direct,cycle,1.2571,3830892046720
+switch,cycle,4.6188,6035605728360
+pointer,cycle,3.4481,6035605728360
+direct,random,1.2570,3830892046720
+switch,random,15.7585,3237701878285
+pointer,random,13.3362,3237701878285
