@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="440" viewBox="0 0 860 440" font-family="Segoe UI, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="430" y="28" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">heat --n 2048 --steps 200: время 10 запусков</text>
+<text x="230.0" y="52" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">baseline (v1)</text>
+<line x1="60" y1="358.0" x2="400" y2="358.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="52" y="362.0" text-anchor="end" font-size="11" fill="#4b5563">63.4</text>
+<line x1="60" y1="284.0" x2="400" y2="284.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="52" y="288.0" text-anchor="end" font-size="11" fill="#4b5563">67.1</text>
+<line x1="60" y1="210.0" x2="400" y2="210.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="52" y="214.0" text-anchor="end" font-size="11" fill="#4b5563">70.9</text>
+<line x1="60" y1="136.0" x2="400" y2="136.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="52" y="140.0" text-anchor="end" font-size="11" fill="#4b5563">74.6</text>
+<line x1="60" y1="62.0" x2="400" y2="62.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="52" y="66.0" text-anchor="end" font-size="11" fill="#4b5563">78.3</text>
+<line x1="60" y1="62" x2="60" y2="358" stroke="#6b7280"/>
+<line x1="60" y1="358" x2="400" y2="358" stroke="#6b7280"/>
+<text x="18" y="210" font-size="12" fill="#374151" transform="rotate(-90 18 210)" text-anchor="middle">время, с</text>
+<rect x="213.0" y="190.6" width="34" height="27.0" fill="#2563eb" fill-opacity="0.16" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="230.0" y1="277.7" x2="230.0" y2="201.5" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="218.0" y1="277.7" x2="242.0" y2="277.7" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="230.0" y1="121.8" x2="230.0" y2="201.5" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="218.0" y1="121.8" x2="242.0" y2="121.8" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="207.0" y1="201.5" x2="253.0" y2="201.5" stroke="#b91c1c" stroke-width="2.5"/>
+<circle cx="195.8" cy="121.8" r="3.8" fill="#2563eb" fill-opacity="0.75" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="256.6" cy="225.4" r="3.8" fill="#2563eb" fill-opacity="0.75" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="211.0" cy="217.7" r="3.8" fill="#2563eb" fill-opacity="0.75" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="268.0" cy="189.6" r="3.8" fill="#2563eb" fill-opacity="0.75" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="222.4" cy="217.3" r="3.8" fill="#2563eb" fill-opacity="0.75" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="245.2" cy="277.7" r="3.8" fill="#2563eb" fill-opacity="0.75" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="201.5" cy="192.2" r="3.8" fill="#2563eb" fill-opacity="0.75" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="237.6" cy="190.1" r="3.8" fill="#2563eb" fill-opacity="0.75" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="262.3" cy="205.0" r="3.8" fill="#2563eb" fill-opacity="0.75" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="216.7" cy="198.0" r="3.8" fill="#2563eb" fill-opacity="0.75" stroke="#ffffff" stroke-width="0.8"/>
+<text x="230.0" y="382" text-anchor="middle" font-size="12" fill="#111827">медиана 71.298 с, IQR 1.360 с, CV 2.75%</text>
+<text x="230.0" y="400" text-anchor="middle" font-size="11" fill="#4b5563">min 67.455, max 75.319 с, n = 10</text>
+<text x="665.0" y="52" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">финал (v6)</text>
+<line x1="500" y1="358.0" x2="830" y2="358.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="492" y="362.0" text-anchor="end" font-size="11" fill="#4b5563">1.77</text>
+<line x1="500" y1="284.0" x2="830" y2="284.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="492" y="288.0" text-anchor="end" font-size="11" fill="#4b5563">1.96</text>
+<line x1="500" y1="210.0" x2="830" y2="210.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="492" y="214.0" text-anchor="end" font-size="11" fill="#4b5563">2.14</text>
+<line x1="500" y1="136.0" x2="830" y2="136.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="492" y="140.0" text-anchor="end" font-size="11" fill="#4b5563">2.33</text>
+<line x1="500" y1="62.0" x2="830" y2="62.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="492" y="66.0" text-anchor="end" font-size="11" fill="#4b5563">2.51</text>
+<line x1="500" y1="62" x2="500" y2="358" stroke="#6b7280"/>
+<line x1="500" y1="358" x2="830" y2="358" stroke="#6b7280"/>
+<text x="18" y="210" font-size="12" fill="#374151" transform="rotate(-90 18 210)" text-anchor="middle">время, с</text>
+<rect x="648.0" y="209.1" width="34" height="68.4" fill="#059669" fill-opacity="0.16" stroke="#059669" stroke-width="1.5"/>
+<line x1="665.0" y1="312.7" x2="665.0" y2="253.3" stroke="#059669" stroke-width="1.5"/>
+<line x1="653.0" y1="312.7" x2="677.0" y2="312.7" stroke="#059669" stroke-width="1.5"/>
+<line x1="665.0" y1="100.7" x2="665.0" y2="253.3" stroke="#059669" stroke-width="1.5"/>
+<line x1="653.0" y1="100.7" x2="677.0" y2="100.7" stroke="#059669" stroke-width="1.5"/>
+<line x1="642.0" y1="253.3" x2="688.0" y2="253.3" stroke="#b91c1c" stroke-width="2.5"/>
+<circle cx="630.8" cy="199.2" r="3.8" fill="#059669" fill-opacity="0.75" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="691.6" cy="176.7" r="3.8" fill="#059669" fill-opacity="0.75" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="646.0" cy="100.7" r="3.8" fill="#059669" fill-opacity="0.75" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="703.0" cy="238.7" r="3.8" fill="#059669" fill-opacity="0.75" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="657.4" cy="312.7" r="3.8" fill="#059669" fill-opacity="0.75" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="680.2" cy="299.2" r="3.8" fill="#059669" fill-opacity="0.75" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="636.5" cy="256.0" r="3.8" fill="#059669" fill-opacity="0.75" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="672.6" cy="279.9" r="3.8" fill="#059669" fill-opacity="0.75" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="697.3" cy="270.3" r="3.8" fill="#059669" fill-opacity="0.75" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="651.7" cy="250.5" r="3.8" fill="#059669" fill-opacity="0.75" stroke="#ffffff" stroke-width="0.8"/>
+<text x="665.0" y="382" text-anchor="middle" font-size="12" fill="#111827">медиана 2.036 с, IQR 0.171 с, CV 7.70%</text>
+<text x="665.0" y="400" text-anchor="middle" font-size="11" fill="#4b5563">min 1.888, max 2.417 с, n = 10</text>
+<text x="430" y="428" text-anchor="middle" font-size="10.5" fill="#6b7280">точки — отдельные запуски, порядок baseline/финал чередовался (AB, BA, ...)</text>
+</svg>

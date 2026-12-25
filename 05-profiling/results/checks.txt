@@ -1,0 +1,7 @@
+﻿v1_precision | 512x100: OK: results/v1_precision_512x100.txt совпадает с expected/512x100.txt | 2048x200: OK: results/v1_precision_2048x200.txt совпадает с expected/2048x200.txt
+v2_swap | 512x100: OK: results/v2_swap_512x100.txt совпадает с expected/512x100.txt | 2048x200: OK: results/v2_swap_2048x200.txt совпадает с expected/2048x200.txt
+v3_row_step | 512x100: OK: results/v3_row_step_512x100.txt совпадает с expected/512x100.txt | 2048x200: OK: results/v3_row_step_2048x200.txt совпадает с expected/2048x200.txt
+v4_alpha | 512x100: OK: results/v4_alpha_512x100.txt совпадает с expected/512x100.txt | 2048x200: OK: results/v4_alpha_2048x200.txt совпадает с expected/2048x200.txt
+v5_restrict | 512x100: OK: results/v5_restrict_512x100.txt совпадает с expected/512x100.txt | 2048x200: OK: results/v5_restrict_2048x200.txt совпадает с expected/2048x200.txt
+v6_stats | 512x100: OK: results/v6_stats_512x100.txt совпадает с expected/512x100.txt | 2048x200: OK: results/v6_stats_2048x200.txt совпадает с expected/2048x200.txt
+v7_coeff4 | 512x100: OK: results/v7_coeff4_512x100.txt совпадает с expected/512x100.txt | 2048x200: OK: results/v7_coeff4_2048x200.txt совпадает с expected/2048x200.txt
