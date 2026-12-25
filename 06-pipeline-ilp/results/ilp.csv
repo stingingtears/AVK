@@ -1,0 +1,15 @@
+size,kind,name,ns_per_el,checksum
+small,sum,k1,1.6720,
+small,sum,k2,0.8420,
+small,sum,k4,0.4270,
+small,sum,k8,0.2080,
+small,poly,horner,12.6460,9877.8
+small,poly,estrin,8.0320,9877.8
+small,poly,horner4,8.6430,9877.8
+large,sum,k1,1.7580,
+large,sum,k2,0.8770,
+large,sum,k4,0.5700,
+large,sum,k8,0.3300,
+large,poly,horner,14.1050,1.20589e+06
+large,poly,estrin,8.2500,1.20589e+06
+large,poly,horner4,8.9960,1.20589e+06

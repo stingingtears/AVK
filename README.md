@@ -10,6 +10,7 @@
 | [03-assembly](03-assembly/) | чтение ассемблера x86-64 и RISC-V | C |
 | [04-floating-point](04-floating-point/) | плавающая точка, точность, субнормальные, FMA | C |
 | [05-profiling](05-profiling/) | профилирование и оптимизация `heat` | C |
+| [06-pipeline-ilp](06-pipeline-ilp/) | конвейер, латентность и ILP | C |
 
 ## Устройство
 
@@ -52,6 +53,12 @@
 ├── scripts/            замеры и график распределения
 ├── results/            CSV, SVG, проверки и листинги
 └── REPORT.md           отчёт по оптимизации
+
+06-pipeline-ilp/
+├── src/                asm_bench.c и ilp.c
+├── scripts/            run.py
+├── results/            asm_bench.csv и ilp.csv
+└── REPORT.md           отчёт по частям A и B
 ```
 
 Сборки и кэш Python в репозиторий не входят (`.gitignore`).
