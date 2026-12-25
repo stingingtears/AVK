@@ -13,6 +13,7 @@
 | [06-pipeline-ilp](06-pipeline-ilp/) | конвейер, латентность и ILP | C |
 | [07-branches](07-branches/) | ветвления, branchless и раскладка кода | C |
 | [08-compiler](08-compiler/) | компилятор, UB, санитайзеры и inline asm | C, C++ |
+| [09-memory](09-memory/) | латентность и пропускная способность памяти | C |
 
 ## Устройство
 
@@ -74,6 +75,13 @@
 ├── results/            CSV, TXT, SVG и ключевые строки санитайзеров
 ├── Makefile            make run
 └── REPORT.md           отчёт по пунктам 1–8 и ответы на вопросы
+
+09-memory/
+├── src/                memlat.c, bandwidth.c
+├── scripts/            замеры и два SVG-графика
+├── results/            CSV и SVG
+├── Makefile            make run
+└── REPORT.md           стенд, паспорт, закон Литтла и ответы
 ```
 
 Сборки и кэш Python в репозиторий не входят (`.gitignore`).
@@ -85,5 +93,7 @@
 из w64devkit; листинги для RISC-V и сравнения компиляторов снимались на
 Godbolt (GCC 16.2.0 и Clang 22.1.0). В задании 8 санитайзеры собирались
 LLVM-MinGW Clang 23.1.8 (в w64devkit GCC нет их runtime), Valgrind, MSan и
-TSan на Windows-хосте недоступны. Команды сборки и запуска — в README
+TSan на Windows-хосте недоступны. Задание 9 снято там же: `lscpu` и `perf`
+на Windows нет, спецификация памяти взята из `Win32_Processor` /
+`Win32_PhysicalMemory` и Intel ARK. Команды сборки и запуска — в README
 соответствующих заданий.

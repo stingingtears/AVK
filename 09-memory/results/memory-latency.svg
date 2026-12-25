@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="430" viewBox="0 0 780 430" font-family="Segoe UI, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="390.0" y="26" text-anchor="middle" font-size="17" font-weight="600" fill="#111827">Случайный обход (pointer chasing): латентность</text>
+<line x1="78" y1="358.0" x2="738" y2="358.0" stroke="#e5e7eb"/>
+<text x="70" y="362.0" text-anchor="end" font-size="11" fill="#4b5563">0</text>
+<line x1="78" y1="297.6" x2="738" y2="297.6" stroke="#e5e7eb"/>
+<text x="70" y="301.6" text-anchor="end" font-size="11" fill="#4b5563">54</text>
+<line x1="78" y1="237.2" x2="738" y2="237.2" stroke="#e5e7eb"/>
+<text x="70" y="241.2" text-anchor="end" font-size="11" fill="#4b5563">108</text>
+<line x1="78" y1="176.8" x2="738" y2="176.8" stroke="#e5e7eb"/>
+<text x="70" y="180.8" text-anchor="end" font-size="11" fill="#4b5563">162</text>
+<line x1="78" y1="116.4" x2="738" y2="116.4" stroke="#e5e7eb"/>
+<text x="70" y="120.4" text-anchor="end" font-size="11" fill="#4b5563">216</text>
+<line x1="78" y1="56.0" x2="738" y2="56.0" stroke="#e5e7eb"/>
+<text x="70" y="60.0" text-anchor="end" font-size="11" fill="#4b5563">270</text>
+<line x1="78" y1="56" x2="78" y2="358" stroke="#6b7280"/>
+<line x1="78" y1="358" x2="738" y2="358" stroke="#6b7280"/>
+<line x1="78.0" y1="358" x2="78.0" y2="363" stroke="#6b7280"/>
+<text x="78.0" y="378" text-anchor="middle" font-size="10.5" fill="#374151">4K</text>
+<line x1="151.3" y1="358" x2="151.3" y2="363" stroke="#6b7280"/>
+<text x="151.3" y="378" text-anchor="middle" font-size="10.5" fill="#374151">16K</text>
+<line x1="224.7" y1="358" x2="224.7" y2="363" stroke="#6b7280"/>
+<text x="224.7" y="378" text-anchor="middle" font-size="10.5" fill="#374151">64K</text>
+<line x1="298.0" y1="358" x2="298.0" y2="363" stroke="#6b7280"/>
+<text x="298.0" y="378" text-anchor="middle" font-size="10.5" fill="#374151">256K</text>
+<line x1="371.3" y1="358" x2="371.3" y2="363" stroke="#6b7280"/>
+<text x="371.3" y="378" text-anchor="middle" font-size="10.5" fill="#374151">1M</text>
+<line x1="444.7" y1="358" x2="444.7" y2="363" stroke="#6b7280"/>
+<text x="444.7" y="378" text-anchor="middle" font-size="10.5" fill="#374151">4M</text>
+<line x1="518.0" y1="358" x2="518.0" y2="363" stroke="#6b7280"/>
+<text x="518.0" y="378" text-anchor="middle" font-size="10.5" fill="#374151">16M</text>
+<line x1="591.3" y1="358" x2="591.3" y2="363" stroke="#6b7280"/>
+<text x="591.3" y="378" text-anchor="middle" font-size="10.5" fill="#374151">64M</text>
+<line x1="664.7" y1="358" x2="664.7" y2="363" stroke="#6b7280"/>
+<text x="664.7" y="378" text-anchor="middle" font-size="10.5" fill="#374151">256M</text>
+<line x1="738.0" y1="358" x2="738.0" y2="363" stroke="#6b7280"/>
+<text x="738.0" y="378" text-anchor="middle" font-size="10.5" fill="#374151">1G</text>
+<text x="408.0" y="412" text-anchor="middle" font-size="12" fill="#374151">размер массива, байт (log2)</text>
+<text x="20" y="207.0" font-size="12" fill="#374151" transform="rotate(-90 20 207.0)" text-anchor="middle">нс на обращение</text>
+<polyline points="78.0,355.6 114.7,355.7 151.3,355.6 188.0,355.7 209.4,355.6 224.7,354.4 261.3,352.8 298.0,352.2 334.7,350.2 371.3,349.2 383.1,347.8 408.0,337.3 444.7,295.5 481.3,237.2 502.8,216.8 518.0,211.7 554.7,204.1 591.3,199.4 628.0,192.8 664.7,178.1 701.3,131.5 738.0,78.4" fill="none" stroke="#2563eb" stroke-width="2"/>
+<circle cx="78.0" cy="355.6" r="3.2" fill="#2563eb"/>
+<circle cx="114.7" cy="355.7" r="3.2" fill="#2563eb"/>
+<circle cx="151.3" cy="355.6" r="3.2" fill="#2563eb"/>
+<circle cx="188.0" cy="355.7" r="3.2" fill="#2563eb"/>
+<circle cx="209.4" cy="355.6" r="3.2" fill="#2563eb"/>
+<circle cx="224.7" cy="354.4" r="3.2" fill="#2563eb"/>
+<circle cx="261.3" cy="352.8" r="3.2" fill="#2563eb"/>
+<circle cx="298.0" cy="352.2" r="3.2" fill="#2563eb"/>
+<circle cx="334.7" cy="350.2" r="3.2" fill="#2563eb"/>
+<circle cx="371.3" cy="349.2" r="3.2" fill="#2563eb"/>
+<circle cx="383.1" cy="347.8" r="3.2" fill="#2563eb"/>
+<circle cx="408.0" cy="337.3" r="3.2" fill="#2563eb"/>
+<circle cx="444.7" cy="295.5" r="3.2" fill="#2563eb"/>
+<circle cx="481.3" cy="237.2" r="3.2" fill="#2563eb"/>
+<circle cx="502.8" cy="216.8" r="3.2" fill="#2563eb"/>
+<circle cx="518.0" cy="211.7" r="3.2" fill="#2563eb"/>
+<circle cx="554.7" cy="204.1" r="3.2" fill="#2563eb"/>
+<circle cx="591.3" cy="199.4" r="3.2" fill="#2563eb"/>
+<circle cx="628.0" cy="192.8" r="3.2" fill="#2563eb"/>
+<circle cx="664.7" cy="178.1" r="3.2" fill="#2563eb"/>
+<circle cx="701.3" cy="131.5" r="3.2" fill="#2563eb"/>
+<circle cx="738.0" cy="78.4" r="3.2" fill="#2563eb"/>
+<line x1="92" y1="38" x2="116" y2="38" stroke="#2563eb" stroke-width="2.5"/>
+<text x="122" y="42" font-size="11.5" fill="#111827">латентность, нс</text>
+</svg>
